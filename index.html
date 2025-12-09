@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김강산 & 박주연 결혼합니다</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&family=Noto+Serif+KR:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        /* 초기화 및 기본 설정 */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: transparent;
+            font-family: 'Noto Sans KR', sans-serif;
+            color: #333;
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* [배경 동영상] */
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            background-color: #ddd;
+        }
+        .video-background video {
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+        }
+
+        /* [본문 컨테이너] - 투명도 0.75 적용 */
+        .container {
+            width: 100%;
+            max-width: 480px;
+            /* 배경 투명도 조절 (0.75 = 75% 불투명) */
+            background-color: rgba(255, 255, 255, 0.30);
+            box-shadow: 0 0 30px rgba(0,0,0,0.1);
+            padding-bottom: 50px;
+            position: relative;
+        }
+
+        /* [음악 버튼 스타일] */
+        .music-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            border: 1px solid #eee;
+            font-size: 24px;
+            animation: rotateDisk 3s linear infinite;
+            animation-play-state: paused; /* 처음엔 멈춤 */
+        }
+        .music-on {
+            background-color: #E89F9F; /* 켜지면 핑크색 */
+            color: white;
+            animation-play-state: running; /* 켜지면 빙글빙글 */
+        }
+        @keyframes rotateDisk {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        section { padding: 40px 20px; text-align: center; }
+        .header { padding-top: 60px; padding-bottom: 40px; }
+        .date-text { color: #E89F9F; font-weight: 700; letter-spacing: 2px; margin-bottom: 10px; font-size: 14px; }
+        .names { font-family: 'Noto Serif KR', serif; font-size: 28px; font-weight: 600; margin-bottom: 30px; color: #2c2c2c; }
+        .names span { font-size: 18px; color: #888; font-weight: 300; margin: 0 5px; }
+        
+        .main-photo-frame {
+            width: 100%; height: auto; border-radius: 100px 100px 0 0;
+            overflow: hidden; margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); background-color: #fff;
+        }
+        .main-photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        .invitation { background-color: rgba(253, 251, 247, 0.6); }
+        .invitation-title { font-family: 'Noto Serif KR', serif; color: #E89F9F; font-size: 18px; margin-bottom: 20px; }
+        .invitation p { font-size: 15px; color: #555; margin-bottom: 10px; }
+
+        .gallery { background-color: transparent; }
+        .gallery-grid { display: flex; flex-direction: column; gap: 15px; }
+        .gallery-img { width: 100%; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+
+        .info { background-color: transparent; border-top: 1px dashed #eee; }
+        .info-title { font-size: 18px; font-weight: 700; margin-bottom: 20px; color: #444; }
+        .info-details { font-size: 16px; margin-bottom: 30px; }
+        .info-details strong { display: block; font-size: 20px; color: #E89F9F; margin-bottom: 5px; }
+        .map-area { background-color: #eee; height: 200px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; color: #777; font-size: 14px; overflow: hidden; }
+        
+        .btn { display: inline-block; padding: 12px 30px; background-color: #E89F9F; color: white; text-decoration: none; border-radius: 30px; font-size: 15px; transition: background 0.3s; }
+        .btn:hover { background-color: #d68f8f; }
+        footer { text-align: center; padding: 30px; font-size: 12px; color: #aaa; background-color: transparent; }
+
+        .account-section { background-color: rgba(253, 251, 247, 0.6); padding: 40px 20px; text-align: center; border-top: 1px solid #eee; }
+        .accordion { background-color: rgba(255, 255, 255, 0.9); color: #444; cursor: pointer; padding: 18px; width: 100%; border: 1px solid #eee; text-align: left; outline: none; font-size: 16px; transition: 0.3s; border-radius: 10px; margin-bottom: 10px; font-family: 'Noto Sans KR', sans-serif; font-weight: 500; display: flex; justify-content: space-between; align-items: center; }
+        .active, .accordion:hover { background-color: #fff0f0; border-color: #E89F9F; }
+        .panel { padding: 0 18px; background-color: white; max-height: 0; overflow: hidden; transition: max-height 0.2s ease-out; border-radius: 0 0 10px 10px; margin-top: -15px; margin-bottom: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .account-box { padding: 15px 5px; border-bottom: 1px solid #eee; font-size: 14px; color: #555; display: flex; justify-content: space-between; align-items: center; }
+        .account-box:last-child { border-bottom: none; }
+        .copy-btn { background-color: #f0f0f0; border: 1px solid #ddd; padding: 5px 12px; border-radius: 20px; font-size: 12px; cursor: pointer; color: #333; }
+        .copy-btn:hover { background-color: #e0e0e0; }
+    </style>
+</head>
+<body>
+
+    <audio id="bgm" loop>
+        <source src="merryme.mp3" type="audio/mp3">
+    </audio>
+
+    <div class="music-btn" onclick="toggleMusic()">
+        🎵
+    </div>
+
+    <div class="video-background">
+        <video autoplay muted loop playsinline>
+            <source src="bg-video.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <div class="container">
+        
+        <section class="header">
+            <p class="date-text">2026. 03. 14 / SATURDAY</p>
+            <h1 class="names">김강산 <span>&</span> 박주연</h1>
+            <div class="main-photo-frame">
+                <img src="3.jpg" onerror="this.src='https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=1000&auto=format&fit=crop'" alt="메인 웨딩 사진">
+            </div>
+            <p style="font-size: 16px; color: #666;">저희 두 사람, 사랑으로 하나 되는 날<br>소중한 분들을 모십니다.</p>
+        </section>
+
+        <section class="invitation">
+            <h2 class="invitation-title">초대합니다</h2>
+            <p>서로가 서로의 쉼터가 되어</p>
+            <p>같은 곳을 바라보며 걷겠습니다.</p>
+            <p>저희의 시작을 축복해 주시면</p>
+            <p>더없는 기쁨으로 간직하겠습니다.</p>
+            <br>
+            <p><strong>김강산 · 박주연</strong> 드림</p>
+        </section>
+
+        <section class="gallery">
+            <h3 style="margin-bottom: 20px; font-weight: 400; color:#888;">GALLERY</h3>
+            <div class="gallery-grid">
+                <img src="1.jpg" onerror="this.src='https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1000&auto=format&fit=crop'" class="gallery-img" alt="웨딩사진 1">
+                <img src="6.jpg" onerror="this.src='https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1000&auto=format&fit=crop'" class="gallery-img" alt="웨딩사진 6">
+                <img src="2.jpg" onerror="this.src='https://images.unsplash.com/photo-1520854221256-17451cc330e7?q=80&w=1000&auto=format&fit=crop'" class="gallery-img" alt="웨딩사진 2">
+                <img src="5.jpg" onerror="this.src='https://images.unsplash.com/photo-1520854221256-17451cc330e7?q=80&w=1000&auto=format&fit=crop'" class="gallery-img" alt="웨딩사진 4">
+            </div>
+        </section>
+
+        <section class="info">
+            <div class="info-title">부부 되는 날</div>
+            <div class="info-details">
+                2026년 3월 14일 토요일<br>
+                <strong>오후 4시</strong>
+                <br><br>
+                <div class="info-title" style="margin-bottom:10px;">오시는 길</div>
+                <span style="font-size: 18px; font-weight: bold; color: #333;">제이오스티엘</span>
+            </div>
+            <div class="map-area">
+                <img src="map.jpg" style="width:100%; height:100%; object-fit:cover;" alt="오시는 길 약도">
+            </div>
+            <a href="https://map.naver.com/p/search/%EC%A0%9C%EC%9D%B4%EC%98%A4%EC%8A%A4%ED%8B%B0%EC%97%98/place/13358566?placePath=/home?entry=pll&from=map&fromNxList=true&fromPanelNum=2&timestamp=202512091458&locale=ko&svcName=map_pcv5&searchText=%EC%A0%9C%EC%9D%B4%EC%98%A4%EC%8A%A4%ED%8B%B0%EC%97%98&searchType=place&c=15.00,0,0,0,dh" target="_blank" class="btn">네이버 지도 보기</a>
+        </section>
+
+        <section class="account-section">
+            <h2 class="invitation-title">마음 전하실 곳</h2>
+            <p style="margin-bottom:25px; font-size:14px; color:#666;">
+                참석이 어려우신 분들을 위해<br>계좌번호를 안내해 드립니다.
+            </p>
+            <button class="accordion">신랑측 마음 전하실 곳 <span style="font-size:12px">▼</span></button>
+            <div class="panel">
+                <div class="account-box">
+                    <div style="text-align: left;">
+                        <span style="font-size:12px; color:#888;">신랑 김강산</span><br>
+                        <strong>은행</strong> 123-456-78-901234
+                    </div>
+                    <button class="copy-btn" onclick="copy('123-456-78-901234')">복사</button>
+                </div>
+            </div>
+            <button class="accordion">신부측 마음 전하실 곳 <span style="font-size:12px">▼</span></button>
+            <div class="panel">
+                <div class="account-box">
+                    <div style="text-align: left;">
+                        <span style="font-size:12px; color:#888;">신부 박주연</span><br>
+                        <strong>은행</strong> 123456789
+                    </div>
+                    <button class="copy-btn" onclick="copy('123456789')">복사</button>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            Copyright © 2026 kangsan & Juyeon<br>All rights reserved.
+        </footer>
+    </div>
+
+    <script>
+        // 1. 음악 켜기/끄기 기능
+        var musicBtn = document.querySelector('.music-btn');
+        var bgm = document.getElementById('bgm');
+        var isPlaying = false;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                bgm.pause();
+                musicBtn.classList.remove('music-on');
+            } else {
+                bgm.play();
+                musicBtn.classList.add('music-on');
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // 2. 아코디언 (접기/펴기)
+        var acc = document.getElementsByClassName("accordion");
+        for (var i = 0; i < acc.length; i++) {
+            acc[i].addEventListener("click", function() {
+                this.classList.toggle("active");
+                var panel = this.nextElementSibling;
+                if (panel.style.maxHeight) {
+                    panel.style.maxHeight = null;
+                } else {
+                    panel.style.maxHeight = panel.scrollHeight + "px";
+                } 
+            });
+        }
+
+        // 3. 계좌번호 복사
+        function copy(text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(function() {
+                    alert("계좌번호가 복사되었습니다 🌸");
+                }, function(err) {
+                    fallbackCopyTextToClipboard(text);
+                });
+            } else {
+                fallbackCopyTextToClipboard(text);
+            }
+        }
+        function fallbackCopyTextToClipboard(text) {
+            var textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.position = "fixed";
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                var successful = document.execCommand('copy');
+                if(successful) alert("계좌번호가 복사되었습니다 🌸");
+                else alert("복사에 실패했습니다.");
+            } catch (err) {
+                alert("이 브라우저에서는 복사 기능을 지원하지 않습니다.");
+            }
+            document.body.removeChild(textArea);
+        }
+    </script>
+</body>
+</html>
